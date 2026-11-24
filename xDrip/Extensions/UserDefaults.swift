@@ -225,6 +225,8 @@ extension UserDefaults {
         case novoPenPenKinds = "novoPenPenKinds"
         case novoPenModels = "novoPenModels"
         case novoPenBodyColours = "novoPenBodyColours"
+        /// use the largest minimum chart markers, sized from 0.05U and 0.5g; takes precedence over Small Doses
+        case useExtraSmallDoseTreatmentScale = "useExtraSmallDoseTreatmentScale"
         /// should the micro-boluses be listed in the treatment list/table?
         case showSmallBolusTreatmentsInList = "showSmallBolusTreatmentsInList"
         /// should the normal boluses be listed in the treatment list/table?
@@ -1852,6 +1854,22 @@ extension UserDefaults {
         if registrations != registeredNovoPens { registeredNovoPens = registrations }
         for key in [Key.novoPenPenKinds, .novoPenModels, .novoPenBodyColours] {
             if object(forKey: key.rawValue) != nil { removeObject(forKey: key.rawValue) }
+        }
+    }
+
+    /// Extra Small Doses changes chart marker sizing for very small boluses and carbs. Kept apart
+    /// from `useSmallDoseTreatmentScale` so that setting keeps its meaning.
+    @objc dynamic var useExtraSmallDoseTreatmentScale: Bool {
+        get { bool(forKey: Key.useExtraSmallDoseTreatmentScale.rawValue) }
+        set { set(newValue, forKey: Key.useExtraSmallDoseTreatmentScale.rawValue) }
+    }
+
+    /// The treatment marker scale chosen in the treatment settings.
+    var treatmentScale: GlucoseChartTreatmentScale {
+        get { GlucoseChartTreatmentScale.resolve(useSmallDoses: useSmallDoseTreatmentScale, useExtraSmallDoses: useExtraSmallDoseTreatmentScale) }
+        set {
+            useSmallDoseTreatmentScale = newValue == .smallDoses
+            useExtraSmallDoseTreatmentScale = newValue == .extraSmallDoses
         }
     }
 
