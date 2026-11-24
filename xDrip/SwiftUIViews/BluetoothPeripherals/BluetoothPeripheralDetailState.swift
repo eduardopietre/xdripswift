@@ -77,6 +77,7 @@ final class BluetoothPeripheralDetailState: NSObject, ObservableObject {
     // Takes priority over saved connection history when this screen starts a fresh wait.
     private var explicitlyStartedScanAt: Date?
     private var previousScanningResult: BluetoothTransmitter.startScanningResult?
+    private let screenLock = AddDeviceScreenLock()
     private var cachedTransmitterReadSuccessDisplay: TransmitterReadSuccessDisplay?
     private var cachedTransmitterReadSuccessSummaryText: String?
     private var cachedTransmitterReadSuccessSummaryIndicatorColor: Color?
@@ -308,7 +309,7 @@ final class BluetoothPeripheralDetailState: NSObject, ObservableObject {
         stopTransmitterReadSuccessTimer()
         removeObserversIfNeeded()
         bluetoothPeripheralManager?.stopScanningForNewDevice()
-        UIApplication.shared.isIdleTimerDisabled = false
+        screenLock.handle(.screenClosed)
     }
 
     func refresh() {
@@ -1428,7 +1429,7 @@ private extension BluetoothPeripheralDetailState {
             // Show the pending handoff immediately and prevent duplicate transmitter creation.
             isScanning = true
             explicitlyStartedScanAt = Date()
-            UIApplication.shared.isIdleTimerDisabled = true
+            screenLock.handle(.scanningStarted)
             refresh()
         }
         previousScanningResult = nil
@@ -1475,7 +1476,7 @@ private extension BluetoothPeripheralDetailState {
         trace("in BluetoothPeripheralDetailState, callback. bluetoothPeripheral address = %{public}@, name = %{public}@", log: log, category: ConstantsLog.categoryBluetoothPeripheralViewController, type: .info, bluetoothPeripheral.blePeripheral.address, bluetoothPeripheral.blePeripheral.name)
 
         isScanning = false
-        UIApplication.shared.isIdleTimerDisabled = false
+        screenLock.handle(.deviceFound)
 
         self.bluetoothPeripheral = bluetoothPeripheral
         bluetoothPeripheral.blePeripheral.transmitterId = transmitterIdTempValue
@@ -1513,7 +1514,7 @@ private extension BluetoothPeripheralDetailState {
             switch startScanningResult {
             case .poweredOff, .unauthorized, .other:
                 isScanning = false
-                UIApplication.shared.isIdleTimerDisabled = false
+                screenLock.handle(.scanningFailed)
             default: break
             }
         }
@@ -1522,7 +1523,7 @@ private extension BluetoothPeripheralDetailState {
         case .success:
             isScanning = true
             explicitlyStartedScanAt = explicitlyStartedScanAt ?? Date()
-            UIApplication.shared.isIdleTimerDisabled = true
+            screenLock.handle(.scanningStarted)
 
             if !expectedBluetoothPeripheralType.needsNFCScanToConnect() && librePairing == nil {
                 pendingAlert = BluetoothPeripheralDetailAlert(title: Texts_HomeView.info, message: Texts_HomeView.startScanningInfo)
@@ -1535,7 +1536,7 @@ private extension BluetoothPeripheralDetailState {
             isScanning = librePairing != nil && bluetoothPeripheral == nil
             if isScanning {
                 explicitlyStartedScanAt = explicitlyStartedScanAt ?? Date()
-                UIApplication.shared.isIdleTimerDisabled = true
+                screenLock.handle(.scanningStarted)
             }
 
         case .poweredOff:
@@ -3369,6 +3370,9 @@ extension BluetoothPeripheralDetailState: BluetoothTransmitterDelegate {
 
     func didConnectTo(bluetoothTransmitter: BluetoothTransmitter) {
         bluetoothPeripheralManager?.didConnectTo(bluetoothTransmitter: bluetoothTransmitter)
+        DispatchQueue.main.async { [weak self] in
+            self?.screenLock.handle(.connected)
+        }
         refreshOnMain()
     }
 
@@ -3404,6 +3408,61 @@ extension BluetoothPeripheralDetailState: BluetoothTransmitterDelegate {
 
     func heartBeat() {
         bluetoothPeripheralManager?.heartBeat()
+    }
+}
+
+/// Whether the screen is kept awake while a CGM or other Bluetooth device is being added.
+///
+/// Scanning, connecting and pairing must not be interrupted by the screen locking.
+enum AddDeviceScreenLockPolicy {
+    enum Event {
+        case scanningStarted
+        case scanningFailed
+        case deviceFound
+        case connected
+        /// a found device did not connect within `maximumWaitForConnection`
+        case connectionTimedOut
+        case screenClosed
+    }
+
+    /// How long the screen stays awake for a found device that does not connect.
+    static let maximumWaitForConnection: TimeInterval = 3 * 60
+
+    /// - parameters:
+    ///     - isKeptAwakeForAddingDevice: whether the screen is kept awake because a device is being added
+    /// - returns: true to keep the screen awake, false to let it lock, nil to leave it unchanged
+    static func keepsScreenAwake(after event: Event, isKeptAwakeForAddingDevice: Bool = true) -> Bool? {
+        switch event {
+        case .scanningStarted:
+            return true
+        case .scanningFailed, .deviceFound, .screenClosed:
+            return false
+        case .connected, .connectionTimedOut:
+            return nil
+        }
+    }
+}
+
+/// Lets the screen lock, or keeps it awake, as decided by `AddDeviceScreenLockPolicy`.
+final class AddDeviceScreenLock {
+    private let setKeepsScreenAwake: (Bool) -> Void
+    private let schedule: (TimeInterval, DispatchWorkItem) -> Void
+
+    /// - parameters:
+    ///     - setKeepsScreenAwake: keeps the screen awake, or lets it lock
+    ///     - schedule: performs the work item after the interval
+    init(
+        setKeepsScreenAwake: @escaping (Bool) -> Void = { UIApplication.shared.isIdleTimerDisabled = $0 },
+        schedule: @escaping (TimeInterval, DispatchWorkItem) -> Void = { DispatchQueue.main.asyncAfter(deadline: .now() + $0, execute: $1) }
+    ) {
+        self.setKeepsScreenAwake = setKeepsScreenAwake
+        self.schedule = schedule
+    }
+
+    func handle(_ event: AddDeviceScreenLockPolicy.Event) {
+        if let keepsScreenAwake = AddDeviceScreenLockPolicy.keepsScreenAwake(after: event) {
+            setKeepsScreenAwake(keepsScreenAwake)
+        }
     }
 }
 
