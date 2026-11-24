@@ -479,6 +479,13 @@ public class LoopManager: NSObject {
             return round(reading.baselineValue)
         }
 
+        let sensorSessionFields = LoopShareSensorSession.fields(
+            sessionStartDate: defaults.isMaster ? defaults.activeSensorStartDate : nil,
+            transmitterID: defaults.isMaster
+                ? LoopShareSensorSession.sharedTransmitterID(storedTransmitterID: defaults.activeSensorTransmitterId, activeTransmitterType: metadataContextProvider().transmitter?.cgmTransmitterType())
+                : nil
+        )
+
         let dictionary: [[String: Any]] = lastReadings.enumerated().map { index, reading in
             let previousIndex = lastReadings.indices.dropFirst(index + 1).first {
                 reading.timeStamp.timeIntervalSince(lastReadings[$0].timeStamp) >= .minutes(Double(ConstantsBGGraphBuilder.minSlopeInMinutes))
@@ -491,7 +498,7 @@ public class LoopManager: NSObject {
                 trend = (0, true)
             }
             let date = "/Date(" + Int64(floor(reading.timeStamp.toMillisecondsAsDouble() / 1000) * 1000).description + ")/"
-            return [
+            let representation: [String: Any] = [
                 "Trend": BgReading.slopeOrdinal(slope: trend.slope, hidden: trend.hidden),
                 "ST": date,
                 "DT": date,
@@ -499,6 +506,7 @@ public class LoopManager: NSObject {
                 "direction": BgReading.slopeName(slope: trend.slope, hidden: trend.hidden),
                 "from": "xDrip"
             ]
+            return representation.merging(sensorSessionFields) { current, _ in current }
         }
 
         // Every existing OS-AID consumer expects this key to contain a top-level
@@ -818,4 +826,22 @@ public class LoopManager: NSObject {
         UserDefaults.standard.canPublishOSAidData
     }
 
+}
+
+/// Sensor session details added to each reading shared with OS-AID apps.
+enum LoopShareSensorSession {
+    /// - parameters:
+    ///     - sessionStartDate: start of the active sensor session, nil if unknown
+    ///     - transmitterID: ID of the active transmitter, nil if unknown
+    static func fields(sessionStartDate: Date?, transmitterID: String?) -> [String: Any] {
+        [:]
+    }
+
+    /// The transmitter ID to share.
+    /// - parameters:
+    ///     - storedTransmitterID: the transmitter ID last stored by a Dexcom transmitter
+    ///     - activeTransmitterType: the type of the active CGM transmitter, nil if none
+    static func sharedTransmitterID(storedTransmitterID: String?, activeTransmitterType: CGMTransmitterType?) -> String? {
+        storedTransmitterID
+    }
 }
