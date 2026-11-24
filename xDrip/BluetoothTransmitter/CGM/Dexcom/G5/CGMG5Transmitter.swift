@@ -204,8 +204,10 @@ class CGMG5Transmitter:BluetoothTransmitter, CGMTransmitter {
     /// used to send stop session to transmitter
     private var dexcomSessionStopTxMessageToSendToTransmitter: DexcomSessionStopTxMessage?
 
-    /// when the user last started a sensor session that the transmitter has not reported yet.
-    /// Cleared as soon as the transmitter reports any state other than a stopped session.
+    /// when the user last started a sensor session that the transmitter has not reported yet, moved
+    /// to the moment the start is actually sent, which can be many connections later when the
+    /// transmitter is out of reach. Cleared as soon as the transmitter reports any state other than a
+    /// stopped session.
     private var sessionStartRequestedAt: Date?
 
     /// the clock for `sessionStartRequestedAt`, replaced in tests
@@ -1312,6 +1314,9 @@ class CGMG5Transmitter:BluetoothTransmitter, CGMTransmitter {
             trace("in sendSessionStartTxMessage, sending sessionStartTxMessage with startDate %{public}@", log: log, category: ConstantsLog.categoryCGMG5, type: .info, sensorStartToSendToTransmitter.startDate.toStringForTrace(timeStyle: .long, dateStyle: .long))
             
             _ = super.writeDataToPeripheral(data: sessionStartTxMessage.data, characteristicToWriteTo: writeControlCharacteristic, type: .withResponse)
+
+            // the transmitter reports the previous, stopped session until it has processed this start
+            sessionStartRequestedAt = now()
             
         } else {
             
