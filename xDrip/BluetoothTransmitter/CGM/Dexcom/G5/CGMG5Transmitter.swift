@@ -207,7 +207,7 @@ class CGMG5Transmitter:BluetoothTransmitter, CGMTransmitter {
     /// when the user last started a sensor session that the transmitter has not reported yet, moved
     /// to the moment the start is actually sent, which can be many connections later when the
     /// transmitter is out of reach. Cleared as soon as the transmitter reports any state other than a
-    /// stopped session.
+    /// stopped session, and when the user stops the sensor.
     private var sessionStartRequestedAt: Date?
 
     /// the clock for `sessionStartRequestedAt`, replaced in tests
@@ -1150,6 +1150,9 @@ class CGMG5Transmitter:BluetoothTransmitter, CGMTransmitter {
         trace("in stopsensor, storing sensor stop  info, will be sent to transmitter at next connect", log: log, category: ConstantsLog.categoryCGMG5, type: .info)
         
         dexcomSessionStopTxMessageToSendToTransmitter = DexcomSessionStopTxMessage(stopDate: stopDate, transmitterStartDate: transmitterStartDate)
+
+        // a stopped state reported from now on is this stop, not a leftover of the previous session
+        sessionStartRequestedAt = nil
         
         // set it to nil
         calibrationToSendToTransmitter = nil
