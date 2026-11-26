@@ -163,6 +163,11 @@ class LibreMeasurement {
         return min(500, max(40, glucose))
     }
     
+    /// the index in the calibration tables for the i2 value of the calibration info, nil if the tables have no entry for it
+    static func calibrationTableIndex(forI2 i2: Int) -> Int? {
+        return i2 - 1
+    }
+    
     func glucoseValueFromRaw(libreCalibrationInfo: LibreCalibrationInfo) -> Double {
         factoryGlucose(calibration: libreCalibrationInfo, temperature: compensatedTemperature(calibration: libreCalibrationInfo))
     }
@@ -195,7 +200,7 @@ class LibreMeasurement {
     private func factoryGlucose(calibration: LibreCalibrationInfo, temperature: Double) -> Double {
         let raw = 65.0 * (Double(rawGlucose) - calibration.i3) / (calibration.i4 - calibration.i3)
         let sensitivity = pow(1.045, 32.5 - temperature)
-        let index = calibration.i2 - 1
+        guard let index = Self.calibrationTableIndex(forI2: calibration.i2) else { return 0 }
         return (raw * sensitivity - t1[index]) / t2[index]
     }
     
