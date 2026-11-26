@@ -37,6 +37,12 @@ public struct Libre1DerivedAlgorithmParameters: Codable, CustomStringConvertible
         
     }
     
+    /// The parameters derived from the calibration info in the bytes, nil when they cannot be derived.
+    ///     - libreSensorType. if nil means not known.  For transmitters that don't know the sensorType, this will not work for Libre ProH
+    public static func derived(bytes: Data, serialNumber: String, libreSensorType: LibreSensorType?) -> Libre1DerivedAlgorithmParameters? {
+        return Libre1DerivedAlgorithmParameters(bytes: bytes, serialNumber: serialNumber, libreSensorType: libreSensorType)
+    }
+    
     ///     - libreSensorType. if nil means not known.  For transmitters that don't know the sensorType, this will not work for Libre ProH
     public init(bytes: Data, serialNumber: String, libreSensorType: LibreSensorType?) {
         

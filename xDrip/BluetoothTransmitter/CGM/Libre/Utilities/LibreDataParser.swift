@@ -251,7 +251,7 @@ class LibreDataParser {
         // if libre1DerivedAlgorithmParameters == nil, then calculate them
         if UserDefaults.standard.libre1DerivedAlgorithmParameters == nil {
             
-            UserDefaults.standard.libre1DerivedAlgorithmParameters = Libre1DerivedAlgorithmParameters(bytes: libreData, serialNumber: libreSensorSerialNumber, libreSensorType: libreSensorType)
+            UserDefaults.standard.libre1DerivedAlgorithmParameters = Libre1DerivedAlgorithmParameters.derived(bytes: libreData, serialNumber: libreSensorSerialNumber, libreSensorType: libreSensorType)
             
         }
         

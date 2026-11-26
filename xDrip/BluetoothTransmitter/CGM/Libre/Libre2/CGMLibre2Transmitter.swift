@@ -840,7 +840,7 @@ extension CGMLibre2Transmitter: LibreNFCDelegate {
             var calibrationFRAM = fram
             if fromSetup || sensorType.decryptIfPossibleAndNeeded(rxBuffer: &calibrationFRAM, headerLength: 0, log: self.log,
                                                      patchInfo: patchInfo.hexEncodedString(), uid: Array(sensorUID)) {
-                UserDefaults.standard.libre1DerivedAlgorithmParameters = Libre1DerivedAlgorithmParameters(
+                UserDefaults.standard.libre1DerivedAlgorithmParameters = Libre1DerivedAlgorithmParameters.derived(
                     bytes: calibrationFRAM, serialNumber: serial.serialNumber, libreSensorType: sensorType
                 )
             }
