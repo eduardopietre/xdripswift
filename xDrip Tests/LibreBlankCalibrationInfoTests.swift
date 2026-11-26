@@ -20,4 +20,12 @@ final class LibreBlankCalibrationInfoTests: XCTestCase {
         XCTAssertEqual(LibreMeasurement.calibrationTableIndex(forI2: 1), 0)
         XCTAssertEqual(LibreMeasurement.calibrationTableIndex(forI2: 1023), 1022)
     }
+
+    func testBlankCalibrationInfoGivesZeroInsteadOfCrashing() {
+        let info = LibreCalibrationInfo(bytes: Data(repeating: 0, count: 344), libreSensorType: .libre1)
+        XCTAssertEqual(info.i2, 0)
+        let measurement = LibreMeasurement(rawGlucose: 1500, rawTemperature: 7000)
+        XCTAssertEqual(measurement.glucoseValueFromRaw(libreCalibrationInfo: info), 0)
+        XCTAssertEqual(measurement.roundedGlucoseValueFromRaw(libreCalibrationInfo: info), 0)
+    }
 }
