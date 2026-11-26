@@ -12,6 +12,7 @@
 		D17EC7440000000000000014 /* CareSensReading.swift in Sources */ = {isa = PBXBuildFile; fileRef = D17EC7440000000000000013 /* CareSensReading.swift */; };
 		D17EC7440000000000000012 /* CareSensDual.swift in Sources */ = {isa = PBXBuildFile; fileRef = D17EC7440000000000000011 /* CareSensDual.swift */; };
 		9F0E00040000000000000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9F0E00040000000000000002 /* InfoPlist.strings */; };
+		325C73737202D9F81D51EFBA /* AlertManagerNextEntryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B839AA8C797736CDE998E3B /* AlertManagerNextEntryTests.swift */; };
 		216AB90C5D68A45BC8F9D8EE /* DexcomTestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D2B78C0EBBAC57D87BDC826 /* DexcomTestSupport.swift */; };
 		A19A00370000000000000001 /* RepeatingAlarmTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A19A00370000000000000002 /* RepeatingAlarmTests.swift */; };
 		DFDD04F77F6E0CB315D1C8A3 /* HealthKitReadingPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F49FF893F99B1F2AFAEA8D9 /* HealthKitReadingPolicyTests.swift */; };
@@ -1184,6 +1185,7 @@
 		9F0E0004000000000000001A /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "uk"; path = "uk.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		9F0E0004000000000000001B /* zh */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh"; path = "zh.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		9F0E00040000000000000003 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Treatments.strings; sourceTree = "<group>"; };
+		2B839AA8C797736CDE998E3B /* AlertManagerNextEntryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertManagerNextEntryTests.swift; sourceTree = "<group>"; };
 		0D2B78C0EBBAC57D87BDC826 /* DexcomTestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DexcomTestSupport.swift; sourceTree = "<group>"; };
 		A19A00370000000000000002 /* RepeatingAlarmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepeatingAlarmTests.swift; sourceTree = "<group>"; };
 		9F0E00010000000000000004 /* NovoPenLinkLayerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NovoPenLinkLayerTests.swift; sourceTree = "<group>"; };
@@ -3197,6 +3199,7 @@
 				4F2600113002000200000001 /* SensorNoisePersistenceTests.swift */,
 				4D7A00053014000100000001 /* TroubleshootingLogTests.swift */,
 				4D7A00413014000100000001 /* CrashDiagnosticsTests.swift */,
+				2B839AA8C797736CDE998E3B /* AlertManagerNextEntryTests.swift */,
 				0D2B78C0EBBAC57D87BDC826 /* DexcomTestSupport.swift */,
 				50E2401E5ED94424A2FEC5E8 /* xDrip Tests/TherapyMetricsTests.swift */,
 			);
@@ -5224,6 +5227,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				325C73737202D9F81D51EFBA /* AlertManagerNextEntryTests.swift in Sources */,
 				216AB90C5D68A45BC8F9D8EE /* DexcomTestSupport.swift in Sources */,
 				4F3200013008000100000001 /* BgReadingTrendTests.swift in Sources */,
 				5A0100043015000100000001 /* GlucoseRangeDistributionTests.swift in Sources */,
