@@ -12,6 +12,7 @@
 		D17EC7440000000000000014 /* CareSensReading.swift in Sources */ = {isa = PBXBuildFile; fileRef = D17EC7440000000000000013 /* CareSensReading.swift */; };
 		D17EC7440000000000000012 /* CareSensDual.swift in Sources */ = {isa = PBXBuildFile; fileRef = D17EC7440000000000000011 /* CareSensDual.swift */; };
 		9F0E00040000000000000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9F0E00040000000000000002 /* InfoPlist.strings */; };
+		900AFAA5DAFBDD603F8F6974 /* LibreRawMeasurementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0D1D447DF68D81852EA384 /* LibreRawMeasurementTests.swift */; };
 		EEABD835913741170A50DE93 /* LibreSensorIdentityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB07043216A5B4834058AFD7 /* LibreSensorIdentityTests.swift */; };
 		A49DE910346CC1785A66E9D3 /* Libre2FrameAssemblyEdgeCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA66E3DA763E90105AC24294 /* Libre2FrameAssemblyEdgeCaseTests.swift */; };
 		23B2B348B9A8F3D865DCEB59 /* Libre2DecryptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7566E241B555E031E97C80D7 /* Libre2DecryptionTests.swift */; };
@@ -1241,6 +1242,7 @@
 		9F0E0004000000000000001A /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "uk"; path = "uk.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		9F0E0004000000000000001B /* zh */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh"; path = "zh.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		9F0E00040000000000000003 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Treatments.strings; sourceTree = "<group>"; };
+		BF0D1D447DF68D81852EA384 /* LibreRawMeasurementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibreRawMeasurementTests.swift; sourceTree = "<group>"; };
 		CB07043216A5B4834058AFD7 /* LibreSensorIdentityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibreSensorIdentityTests.swift; sourceTree = "<group>"; };
 		FA66E3DA763E90105AC24294 /* Libre2FrameAssemblyEdgeCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Libre2FrameAssemblyEdgeCaseTests.swift; sourceTree = "<group>"; };
 		7566E241B555E031E97C80D7 /* Libre2DecryptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Libre2DecryptionTests.swift; sourceTree = "<group>"; };
@@ -3313,6 +3315,7 @@
 				4F2600113002000200000001 /* SensorNoisePersistenceTests.swift */,
 				4D7A00053014000100000001 /* TroubleshootingLogTests.swift */,
 				4D7A00413014000100000001 /* CrashDiagnosticsTests.swift */,
+				BF0D1D447DF68D81852EA384 /* LibreRawMeasurementTests.swift */,
 				CB07043216A5B4834058AFD7 /* LibreSensorIdentityTests.swift */,
 				FA66E3DA763E90105AC24294 /* Libre2FrameAssemblyEdgeCaseTests.swift */,
 				7566E241B555E031E97C80D7 /* Libre2DecryptionTests.swift */,
@@ -5395,6 +5398,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				900AFAA5DAFBDD603F8F6974 /* LibreRawMeasurementTests.swift in Sources */,
 				EEABD835913741170A50DE93 /* LibreSensorIdentityTests.swift in Sources */,
 				A49DE910346CC1785A66E9D3 /* Libre2FrameAssemblyEdgeCaseTests.swift in Sources */,
 				23B2B348B9A8F3D865DCEB59 /* Libre2DecryptionTests.swift in Sources */,
