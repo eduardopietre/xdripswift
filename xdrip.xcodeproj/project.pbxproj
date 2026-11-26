@@ -12,6 +12,7 @@
 		D17EC7440000000000000014 /* CareSensReading.swift in Sources */ = {isa = PBXBuildFile; fileRef = D17EC7440000000000000013 /* CareSensReading.swift */; };
 		D17EC7440000000000000012 /* CareSensDual.swift in Sources */ = {isa = PBXBuildFile; fileRef = D17EC7440000000000000011 /* CareSensDual.swift */; };
 		9F0E00040000000000000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9F0E00040000000000000002 /* InfoPlist.strings */; };
+		D9D05F0A8C81257B84FB464E /* AlgorithmCoverageSensorNoiseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B6B7F8ACEB308148CB726F5 /* AlgorithmCoverageSensorNoiseTests.swift */; };
 		2516726096CC8DD355797607 /* AlgorithmCoveragePostProcessingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFDC9A49E839F9F6677B5262 /* AlgorithmCoveragePostProcessingTests.swift */; };
 		4BD2220058D10A08781ABF86 /* AlgorithmCoverageCalibratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A02340399F4A6AA5384B50F /* AlgorithmCoverageCalibratorTests.swift */; };
 		07B6B8410E2B455FE8987D2A /* LibreCoverageTestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE160D818A63FD64B2CBDA8E /* LibreCoverageTestSupport.swift */; };
@@ -1202,6 +1203,7 @@
 		9F0E0004000000000000001A /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "uk"; path = "uk.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		9F0E0004000000000000001B /* zh */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh"; path = "zh.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		9F0E00040000000000000003 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Treatments.strings; sourceTree = "<group>"; };
+		6B6B7F8ACEB308148CB726F5 /* AlgorithmCoverageSensorNoiseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlgorithmCoverageSensorNoiseTests.swift; sourceTree = "<group>"; };
 		BFDC9A49E839F9F6677B5262 /* AlgorithmCoveragePostProcessingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlgorithmCoveragePostProcessingTests.swift; sourceTree = "<group>"; };
 		3A02340399F4A6AA5384B50F /* AlgorithmCoverageCalibratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlgorithmCoverageCalibratorTests.swift; sourceTree = "<group>"; };
 		AE160D818A63FD64B2CBDA8E /* LibreCoverageTestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibreCoverageTestSupport.swift; sourceTree = "<group>"; };
@@ -3235,6 +3237,7 @@
 				4F2600113002000200000001 /* SensorNoisePersistenceTests.swift */,
 				4D7A00053014000100000001 /* TroubleshootingLogTests.swift */,
 				4D7A00413014000100000001 /* CrashDiagnosticsTests.swift */,
+				6B6B7F8ACEB308148CB726F5 /* AlgorithmCoverageSensorNoiseTests.swift */,
 				BFDC9A49E839F9F6677B5262 /* AlgorithmCoveragePostProcessingTests.swift */,
 				3A02340399F4A6AA5384B50F /* AlgorithmCoverageCalibratorTests.swift */,
 				AE160D818A63FD64B2CBDA8E /* LibreCoverageTestSupport.swift */,
@@ -5278,6 +5281,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D9D05F0A8C81257B84FB464E /* AlgorithmCoverageSensorNoiseTests.swift in Sources */,
 				2516726096CC8DD355797607 /* AlgorithmCoveragePostProcessingTests.swift in Sources */,
 				4BD2220058D10A08781ABF86 /* AlgorithmCoverageCalibratorTests.swift in Sources */,
 				07B6B8410E2B455FE8987D2A /* LibreCoverageTestSupport.swift in Sources */,
