@@ -3413,7 +3413,9 @@ extension BluetoothPeripheralDetailState: BluetoothTransmitterDelegate {
 
 /// Whether the screen is kept awake while a CGM or other Bluetooth device is being added.
 ///
-/// Scanning, connecting and pairing must not be interrupted by the screen locking.
+/// Scanning, connecting and pairing must not be interrupted by the screen locking. Finding the
+/// device is not the end: it still has to connect and, for a Libre 2, be unlocked, which fails if
+/// the screen locks in between (#418). The screen therefore stays awake until the connection.
 enum AddDeviceScreenLockPolicy {
     enum Event {
         case scanningStarted
@@ -3435,10 +3437,13 @@ enum AddDeviceScreenLockPolicy {
         switch event {
         case .scanningStarted:
             return true
-        case .scanningFailed, .deviceFound, .screenClosed:
-            return false
-        case .connected, .connectionTimedOut:
+        case .deviceFound:
             return nil
+        case .connected:
+            // a device that was already added reconnects on its own; that is no reason to change the screen lock
+            return isKeptAwakeForAddingDevice ? false : nil
+        case .scanningFailed, .connectionTimedOut, .screenClosed:
+            return false
         }
     }
 }
@@ -3447,6 +3452,12 @@ enum AddDeviceScreenLockPolicy {
 final class AddDeviceScreenLock {
     private let setKeepsScreenAwake: (Bool) -> Void
     private let schedule: (TimeInterval, DispatchWorkItem) -> Void
+
+    /// Whether the screen is kept awake because a device is being added.
+    private var isKeptAwakeForAddingDevice = false
+
+    /// Lets the screen lock if a found device does not connect in time.
+    private var connectionTimeoutWorkItem: DispatchWorkItem?
 
     /// - parameters:
     ///     - setKeepsScreenAwake: keeps the screen awake, or lets it lock
@@ -3460,8 +3471,18 @@ final class AddDeviceScreenLock {
     }
 
     func handle(_ event: AddDeviceScreenLockPolicy.Event) {
-        if let keepsScreenAwake = AddDeviceScreenLockPolicy.keepsScreenAwake(after: event) {
+        if let keepsScreenAwake = AddDeviceScreenLockPolicy.keepsScreenAwake(after: event, isKeptAwakeForAddingDevice: isKeptAwakeForAddingDevice) {
             setKeepsScreenAwake(keepsScreenAwake)
+            isKeptAwakeForAddingDevice = keepsScreenAwake
+        }
+
+        // A found device that never connects must not keep the screen awake until the user leaves.
+        connectionTimeoutWorkItem?.cancel()
+        connectionTimeoutWorkItem = nil
+        if event == .deviceFound, isKeptAwakeForAddingDevice {
+            let workItem = DispatchWorkItem { [weak self] in self?.handle(.connectionTimedOut) }
+            connectionTimeoutWorkItem = workItem
+            schedule(AddDeviceScreenLockPolicy.maximumWaitForConnection, workItem)
         }
     }
 }
