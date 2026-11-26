@@ -12,6 +12,7 @@
 		D17EC7440000000000000014 /* CareSensReading.swift in Sources */ = {isa = PBXBuildFile; fileRef = D17EC7440000000000000013 /* CareSensReading.swift */; };
 		D17EC7440000000000000012 /* CareSensDual.swift in Sources */ = {isa = PBXBuildFile; fileRef = D17EC7440000000000000011 /* CareSensDual.swift */; };
 		9F0E00040000000000000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9F0E00040000000000000002 /* InfoPlist.strings */; };
+		30355EE0A75EC39A434FBDE6 /* DexcomShareDateParsingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A6B3D7D9F1C385D1E86F285 /* DexcomShareDateParsingTests.swift */; };
 		0922BC6A0D1F51580817D5A8 /* CalibrationListInsertionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38904E04FE34EDADA676C05B /* CalibrationListInsertionTests.swift */; };
 		325C73737202D9F81D51EFBA /* AlertManagerNextEntryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B839AA8C797736CDE998E3B /* AlertManagerNextEntryTests.swift */; };
 		216AB90C5D68A45BC8F9D8EE /* DexcomTestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D2B78C0EBBAC57D87BDC826 /* DexcomTestSupport.swift */; };
@@ -1186,6 +1187,7 @@
 		9F0E0004000000000000001A /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "uk"; path = "uk.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		9F0E0004000000000000001B /* zh */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh"; path = "zh.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		9F0E00040000000000000003 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Treatments.strings; sourceTree = "<group>"; };
+		4A6B3D7D9F1C385D1E86F285 /* DexcomShareDateParsingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DexcomShareDateParsingTests.swift; sourceTree = "<group>"; };
 		38904E04FE34EDADA676C05B /* CalibrationListInsertionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrationListInsertionTests.swift; sourceTree = "<group>"; };
 		2B839AA8C797736CDE998E3B /* AlertManagerNextEntryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertManagerNextEntryTests.swift; sourceTree = "<group>"; };
 		0D2B78C0EBBAC57D87BDC826 /* DexcomTestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DexcomTestSupport.swift; sourceTree = "<group>"; };
@@ -3201,6 +3203,7 @@
 				4F2600113002000200000001 /* SensorNoisePersistenceTests.swift */,
 				4D7A00053014000100000001 /* TroubleshootingLogTests.swift */,
 				4D7A00413014000100000001 /* CrashDiagnosticsTests.swift */,
+				4A6B3D7D9F1C385D1E86F285 /* DexcomShareDateParsingTests.swift */,
 				38904E04FE34EDADA676C05B /* CalibrationListInsertionTests.swift */,
 				2B839AA8C797736CDE998E3B /* AlertManagerNextEntryTests.swift */,
 				0D2B78C0EBBAC57D87BDC826 /* DexcomTestSupport.swift */,
@@ -5230,6 +5233,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				30355EE0A75EC39A434FBDE6 /* DexcomShareDateParsingTests.swift in Sources */,
 				0922BC6A0D1F51580817D5A8 /* CalibrationListInsertionTests.swift in Sources */,
 				325C73737202D9F81D51EFBA /* AlertManagerNextEntryTests.swift in Sources */,
 				216AB90C5D68A45BC8F9D8EE /* DexcomTestSupport.swift in Sources */,
