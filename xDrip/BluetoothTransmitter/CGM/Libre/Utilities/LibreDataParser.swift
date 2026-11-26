@@ -255,7 +255,7 @@ class LibreDataParser {
             
         }
         
-        // unwrap libre1DerivedAlgorithmParameters, should be non nil because they've just been calculated
+        // unwrap libre1DerivedAlgorithmParameters, nil if they could not be derived from this data; they are derived again from the next data
         guard let libre1DerivedAlgorithmParameters = UserDefaults.standard.libre1DerivedAlgorithmParameters else {return}
         
         
