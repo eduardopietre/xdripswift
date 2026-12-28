@@ -100,13 +100,17 @@ class BluetoothPeripheralManager: NSObject {
     
     /// function to call if BluetoothPeripheralManager receives heartbeat from a bluetooth peripheral
     public let heartBeatFunction: (() -> ())?
+
+    /// the settings this manager observes, replaced in tests
+    private let observedDefaults: UserDefaults
     
     // MARK: - initializer
     
     /// - parameters:
+    ///     - observedDefaults : the settings to observe
     ///     - cgmTransmitterInfoChanged : to be called when currently used cgmTransmitter changes
     ///     - messageHandler : sends user-facing messages without giving the manager a view controller
-    init(coreDataManager: CoreDataManager, cgmTransmitterDelegate: CGMTransmitterDelegate, messageHandler: @escaping (_ title: String, _ message: String) -> Void, heartBeatFunction: (() -> ())?, cgmTransmitterInfoChanged: @escaping () -> (), connectionPresentationChanged: @escaping () -> Void = {}) {
+    init(coreDataManager: CoreDataManager, cgmTransmitterDelegate: CGMTransmitterDelegate, observedDefaults: UserDefaults = .standard, messageHandler: @escaping (_ title: String, _ message: String) -> Void, heartBeatFunction: (() -> ())?, cgmTransmitterInfoChanged: @escaping () -> (), connectionPresentationChanged: @escaping () -> Void = {}) {
         
         // initialize properties
         self.coreDataManager = coreDataManager
@@ -119,6 +123,7 @@ class BluetoothPeripheralManager: NSObject {
         self.bLEPeripheralAccessor = BLEPeripheralAccessor(coreDataManager: coreDataManager)
         self.messageHandler = messageHandler
         self.heartBeatFunction = heartBeatFunction
+        self.observedDefaults = observedDefaults
         
         super.init()
         
@@ -677,9 +682,9 @@ class BluetoothPeripheralManager: NSObject {
     /// when user changes M5Stack related settings, then the transmitter need to get that info, add observers
     private func addObservers() {
         
-        UserDefaults.standard.addObserver(self, forKeyPath: UserDefaults.Key.m5StackBlePassword.rawValue, options: .new, context: nil)
-        UserDefaults.standard.addObserver(self, forKeyPath: UserDefaults.Key.bloodGlucoseUnitIsMgDl.rawValue, options: .new, context: nil)
-        UserDefaults.standard.addObserver(self, forKeyPath: UserDefaults.Key.isMaster.rawValue, options: .new, context: nil)
+        observedDefaults.addObserver(self, forKeyPath: UserDefaults.Key.m5StackBlePassword.rawValue, options: .new, context: nil)
+        observedDefaults.addObserver(self, forKeyPath: UserDefaults.Key.bloodGlucoseUnitIsMgDl.rawValue, options: .new, context: nil)
+        observedDefaults.addObserver(self, forKeyPath: UserDefaults.Key.isMaster.rawValue, options: .new, context: nil)
 
     }
     
