@@ -51,6 +51,18 @@ final class DexcomSessionStopDetectionTests: XCTestCase {
         XCTAssertEqual(recorder.stopCount, 0)
     }
 
+    /// Once the user stops the sensor, a stopped state is that stop, not one of the previous session.
+    func testStoppedStateAfterTheUserStopsAJustStartedSessionStopsIt() {
+        let transmitter = makeTransmitter()
+
+        transmitter.startSensor(sensorCode: "5915", startDate: Date())
+        transmitter.stopSensor(stopDate: Date())
+        receive(sessionStopped, on: transmitter)
+        drainMain()
+
+        XCTAssertEqual(recorder.stopCount, 1)
+    }
+
     // MARK: - no pending start
 
     func testStoppedStateWithoutPendingStartStopsTheSession() {
