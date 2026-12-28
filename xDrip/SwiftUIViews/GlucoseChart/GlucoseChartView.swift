@@ -105,6 +105,7 @@ struct GlucoseChartView: View {
     @AppStorage("smallBolusTreatmentThreshold") private var smallBolusTreatmentThreshold = 1.0
     @AppStorage("smallCarbTreatmentThreshold") private var smallCarbTreatmentThreshold = 5.0
     @AppStorage("useSmallDoseTreatmentScale") private var useSmallDoseTreatmentScale = false
+    @AppStorage("useExtraSmallDoseTreatmentScale") private var useExtraSmallDoseTreatmentScale = false
 
     private var therapySeries = TherapyChartSeries()
     private var renderBasalDownwards = false
@@ -827,7 +828,7 @@ struct GlucoseChartView: View {
                         let strokeStyle = StrokeStyle(lineWidth: dataSet.lineWidth, dash: dataSet.dash)
 
                         LineMark(x: .value("Time", bgReadingDate),
-                                 y: .value("BG", bgReadingValue),
+                                 y: .value("BG", GlucoseChartPlotValue.plotted(bgReadingValue, isMgDl: isMgDl)),
                                  series: .value("Series", dataSet.seriesIdentifier))
                         .lineStyle(strokeStyle)
                         .foregroundStyle(lineColor)
@@ -845,7 +846,7 @@ struct GlucoseChartView: View {
                         let pointColor = dataSet.pointColor ?? dataSet.lineColor ?? .clear
 
                         PointMark(x: .value("Time", bgReadingDate),
-                                  y: .value("BG", bgReadingValue))
+                                  y: .value("BG", GlucoseChartPlotValue.plotted(bgReadingValue, isMgDl: isMgDl)))
                         .symbol(Circle())
                         .symbolSize(glucosePointSymbolSize(scale: dataSet.pointSizeMultiplier))
                         .foregroundStyle(pointColor)
@@ -856,7 +857,7 @@ struct GlucoseChartView: View {
             // Main glucose points.
             ForEach(bgReadingValues.indices, id: \.self) { index in
                 PointMark(x: .value("Time", bgReadingDates[index]),
-                          y: .value("BG", bgReadingValues[index]))
+                          y: .value("BG", GlucoseChartPlotValue.plotted(bgReadingValues[index], isMgDl: isMgDl)))
                     .symbol(Circle())
                     .symbolSize(glucosePointSymbolSize())
                     .foregroundStyle(bgColor(bgValueInMgDl: bgReadingValues[index]))
@@ -879,13 +880,13 @@ struct GlucoseChartView: View {
                         let pointColor = dataSet.pointColor ?? dataSet.lineColor ?? .clear
 
                         PointMark(x: .value("Time", bgReadingDate),
-                                  y: .value("BG", bgReadingValue))
+                                  y: .value("BG", GlucoseChartPlotValue.plotted(bgReadingValue, isMgDl: isMgDl)))
                         .symbol(Circle())
                         .symbolSize(glucosePointSymbolSize(scale: pointBorderSizeMultiplier))
                         .foregroundStyle(pointBorderColor)
 
                         PointMark(x: .value("Time", bgReadingDate),
-                                  y: .value("BG", bgReadingValue))
+                                  y: .value("BG", GlucoseChartPlotValue.plotted(bgReadingValue, isMgDl: isMgDl)))
                         .symbol(Circle())
                         .symbolSize(glucosePointSymbolSize(scale: dataSet.pointSizeMultiplier))
                         .foregroundStyle(pointColor)
@@ -1212,12 +1213,16 @@ struct GlucoseChartView: View {
     }
 
     /// Resolve marker ranges at render time so cached treatments respond immediately to scale changes.
+    private var treatmentScale: GlucoseChartTreatmentScale {
+        GlucoseChartTreatmentScale.resolve(useSmallDoses: useSmallDoseTreatmentScale, useExtraSmallDoses: useExtraSmallDoseTreatmentScale)
+    }
+
     private var bolusSymbolSizing: GlucoseChartTreatmentSizeRange {
-        useSmallDoseTreatmentScale ? GlucoseChartTreatmentStyle.smallDoseBolusSymbolSizing : GlucoseChartTreatmentStyle.bolusSymbolSizing
+        treatmentScale.bolusSymbolSizing
     }
 
     private var carbsSymbolSizing: GlucoseChartTreatmentSizeRange {
-        useSmallDoseTreatmentScale ? GlucoseChartTreatmentStyle.smallDoseCarbsSymbolSizing : GlucoseChartTreatmentStyle.carbsSymbolSizing
+        treatmentScale.carbsSymbolSizing
     }
 
     /// Basal injection and BG check symbols follow the visible time range.

@@ -289,3 +289,35 @@ extension Date {
         return daysAndHoursRemainingString
     }
 }
+
+/// Keeps dates shown in the device's current time zone after it changes while the app is running.
+///
+/// Foundation caches the system time zone for the lifetime of the process. Every `DateFormatter`
+/// created without an explicit time zone uses that cache, so after travelling to another time zone
+/// without restarting the app, times would still be shown in the old one.
+final class SystemTimeZoneChangeObserver {
+    private let notificationCenter: NotificationCenter
+    private let resetSystemTimeZone: () -> Void
+    private var observers: [NSObjectProtocol] = []
+
+    /// - parameters:
+    ///     - notificationCenter: where the time zone change is posted
+    ///     - notificationNames: the notifications after which the time zone may have changed
+    ///     - resetSystemTimeZone: clears Foundation's cached system time zone
+    init(notificationCenter: NotificationCenter = .default, notificationNames: [Notification.Name] = [.NSSystemTimeZoneDidChange], resetSystemTimeZone: @escaping () -> Void = { NSTimeZone.resetSystemTimeZone() }) {
+        self.notificationCenter = notificationCenter
+        self.resetSystemTimeZone = resetSystemTimeZone
+        // Clear the cache as soon as the system reports a new time zone, so formatters created
+        // afterwards use it (#405). A suspended app misses the time zone notification, so the
+        // caller also passes notifications that are delivered when the app runs again.
+        observers = notificationNames.map { name in
+            notificationCenter.addObserver(forName: name, object: nil, queue: nil) { _ in
+                resetSystemTimeZone()
+            }
+        }
+    }
+
+    deinit {
+        observers.forEach(notificationCenter.removeObserver)
+    }
+}

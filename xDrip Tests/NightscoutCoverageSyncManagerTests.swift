@@ -310,7 +310,8 @@ private final class SyncStubProtocol: URLProtocol {
             }
         }, completion: { deletedCount = $0 })
 
-        XCTAssertEqual(lookedUp, ["failed", "gone", "kept"])
+        // Newest first, one lookup per Nightscout id (#624).
+        XCTAssertEqual(lookedUp, ["gone", "kept", "failed"])
         XCTAssertEqual(deletedCount, 2)
         XCTAssertTrue(goneCarbs.treatmentdeleted)
         XCTAssertTrue(goneInsulin.treatmentdeleted)

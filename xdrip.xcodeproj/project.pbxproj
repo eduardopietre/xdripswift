@@ -55,6 +55,21 @@
 		C0FE96FF7F7C1B8A75D9E4CF /* LibreCoverageLibre3ReadingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FE623D907ECF39F4F5F322 /* LibreCoverageLibre3ReadingTests.swift */; };
 		C0FE520F1FD29B49F53F33F3 /* LibreCoverageDataParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FE952535A67B12C2FBE267 /* LibreCoverageDataParserTests.swift */; };
 		C0FE5B0DA97C91FE3D71F069 /* LibreCoverageAlgorithmTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FEADAF2FCB390781E97D31 /* LibreCoverageAlgorithmTests.swift */; };
+		C0FEC7F710031A867E44BD7D /* LibreLinkUpDownloadChainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9FB9D8F272AF643B2AAA /* LibreLinkUpDownloadChainTests.swift */; };
+		CB3AF971D3500BC54B4D3DAA /* RemoteTreatmentDeletionLookupPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2579CC7F1DB97D14F4C11370 /* RemoteTreatmentDeletionLookupPolicyTests.swift */; };
+		BBF0AD54E4BE224F02B21A99 /* SpeakReadingAudioPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 136A718E7BB89D05987DA1F2 /* SpeakReadingAudioPolicyTests.swift */; };
+		2E0ECE7DF8FD0699AB8AA0B7 /* HighAlertTrendPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D9D04EC729A781A48742C4 /* HighAlertTrendPolicyTests.swift */; };
+		4132C7BE8D4822AF3726FF9A /* SystemTimeZoneChangeObserverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49DCFF9BEF765F9E08D1AA98 /* SystemTimeZoneChangeObserverTests.swift */; };
+		BD5506BFDEAFBD554CAB21F9 /* LoopShareSensorSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DFD9D30848DC1A06973938F /* LoopShareSensorSessionTests.swift */; };
+		D5719F510628BE04BEC32054 /* CalendarShareEventLocationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A7592E5C0ABDB49C4098FB5 /* CalendarShareEventLocationTests.swift */; };
+		ADA0F121131388D24B3D9DD1 /* DexcomSessionStopDetectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E956AB9EB03284B31502D87 /* DexcomSessionStopDetectionTests.swift */; };
+		16A91EC2E36667A22250472A /* AddDeviceScreenLockPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 143CF8B68567785333C70A51 /* AddDeviceScreenLockPolicyTests.swift */; };
+		9EF8670ABEF2E9D783871B79 /* BgReadingAlertBodyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAAEA3EAFB9A0F4133FCA7AC /* BgReadingAlertBodyTests.swift */; };
+		6F21412AE1CCC68A6C2C7437 /* GlucoseChartPlotValueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD5AE1354E74488AE81459C4 /* GlucoseChartPlotValueTests.swift */; };
+		B9560704926F3BBC69619E81 /* NightscoutCredentialsCheckTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4198EF175EBCA457473FB06 /* NightscoutCredentialsCheckTests.swift */; };
+		9EDE1BC0B3FB5339589F2E28 /* TreatmentScaleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD08375C304CB7CF7EDE4776 /* TreatmentScaleTests.swift */; };
+		DFDD04F77F6E0CB315D1C8A3 /* HealthKitReadingPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F49FF893F99B1F2AFAEA8D9 /* HealthKitReadingPolicyTests.swift */; };
+		FA4F28A312AB9FC1E33C4999 /* NightscoutTreatmentEditSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2690B85CD2ACC0F83B580D6 /* NightscoutTreatmentEditSyncTests.swift */; };
 		A19A00370000000000000001 /* RepeatingAlarmTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A19A00370000000000000002 /* RepeatingAlarmTests.swift */; };
 		7E7760013000000100000001 /* SensorExpiryReminderManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E7760013000000100000002 /* SensorExpiryReminderManager.swift */; };
 		7E7760013000000100000003 /* SensorExpiryReminderManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E7760013000000100000004 /* SensorExpiryReminderManagerTests.swift */; };
@@ -1140,6 +1155,21 @@
 		C0FE623D907ECF39F4F5F322 /* LibreCoverageLibre3ReadingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibreCoverageLibre3ReadingTests.swift; sourceTree = "<group>"; };
 		C0FE952535A67B12C2FBE267 /* LibreCoverageDataParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibreCoverageDataParserTests.swift; sourceTree = "<group>"; };
 		C0FEADAF2FCB390781E97D31 /* LibreCoverageAlgorithmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibreCoverageAlgorithmTests.swift; sourceTree = "<group>"; };
+		C0FE9FB9D8F272AF643B2AAA /* LibreLinkUpDownloadChainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibreLinkUpDownloadChainTests.swift; sourceTree = "<group>"; };
+		2579CC7F1DB97D14F4C11370 /* RemoteTreatmentDeletionLookupPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteTreatmentDeletionLookupPolicyTests.swift; sourceTree = "<group>"; };
+		136A718E7BB89D05987DA1F2 /* SpeakReadingAudioPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakReadingAudioPolicyTests.swift; sourceTree = "<group>"; };
+		E5D9D04EC729A781A48742C4 /* HighAlertTrendPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HighAlertTrendPolicyTests.swift; sourceTree = "<group>"; };
+		49DCFF9BEF765F9E08D1AA98 /* SystemTimeZoneChangeObserverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemTimeZoneChangeObserverTests.swift; sourceTree = "<group>"; };
+		7DFD9D30848DC1A06973938F /* LoopShareSensorSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoopShareSensorSessionTests.swift; sourceTree = "<group>"; };
+		0A7592E5C0ABDB49C4098FB5 /* CalendarShareEventLocationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarShareEventLocationTests.swift; sourceTree = "<group>"; };
+		2E956AB9EB03284B31502D87 /* DexcomSessionStopDetectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DexcomSessionStopDetectionTests.swift; sourceTree = "<group>"; };
+		143CF8B68567785333C70A51 /* AddDeviceScreenLockPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddDeviceScreenLockPolicyTests.swift; sourceTree = "<group>"; };
+		EAAEA3EAFB9A0F4133FCA7AC /* BgReadingAlertBodyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BgReadingAlertBodyTests.swift; sourceTree = "<group>"; };
+		DD5AE1354E74488AE81459C4 /* GlucoseChartPlotValueTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlucoseChartPlotValueTests.swift; sourceTree = "<group>"; };
+		A4198EF175EBCA457473FB06 /* NightscoutCredentialsCheckTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightscoutCredentialsCheckTests.swift; sourceTree = "<group>"; };
+		DD08375C304CB7CF7EDE4776 /* TreatmentScaleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreatmentScaleTests.swift; sourceTree = "<group>"; };
+		3F49FF893F99B1F2AFAEA8D9 /* HealthKitReadingPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitReadingPolicyTests.swift; sourceTree = "<group>"; };
+		F2690B85CD2ACC0F83B580D6 /* NightscoutTreatmentEditSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightscoutTreatmentEditSyncTests.swift; sourceTree = "<group>"; };
 		A19A00370000000000000002 /* RepeatingAlarmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepeatingAlarmTests.swift; sourceTree = "<group>"; };
 		7E7760013000000100000002 /* SensorExpiryReminderManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorExpiryReminderManager.swift; sourceTree = "<group>"; };
 		7E7760013000000100000004 /* SensorExpiryReminderManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorExpiryReminderManagerTests.swift; sourceTree = "<group>"; };
@@ -3132,6 +3162,21 @@
 				C0FE623D907ECF39F4F5F322 /* LibreCoverageLibre3ReadingTests.swift */,
 				C0FE952535A67B12C2FBE267 /* LibreCoverageDataParserTests.swift */,
 				C0FEADAF2FCB390781E97D31 /* LibreCoverageAlgorithmTests.swift */,
+				C0FE9FB9D8F272AF643B2AAA /* LibreLinkUpDownloadChainTests.swift */,
+				2579CC7F1DB97D14F4C11370 /* RemoteTreatmentDeletionLookupPolicyTests.swift */,
+				136A718E7BB89D05987DA1F2 /* SpeakReadingAudioPolicyTests.swift */,
+				E5D9D04EC729A781A48742C4 /* HighAlertTrendPolicyTests.swift */,
+				49DCFF9BEF765F9E08D1AA98 /* SystemTimeZoneChangeObserverTests.swift */,
+				7DFD9D30848DC1A06973938F /* LoopShareSensorSessionTests.swift */,
+				0A7592E5C0ABDB49C4098FB5 /* CalendarShareEventLocationTests.swift */,
+				2E956AB9EB03284B31502D87 /* DexcomSessionStopDetectionTests.swift */,
+				143CF8B68567785333C70A51 /* AddDeviceScreenLockPolicyTests.swift */,
+				EAAEA3EAFB9A0F4133FCA7AC /* BgReadingAlertBodyTests.swift */,
+				DD5AE1354E74488AE81459C4 /* GlucoseChartPlotValueTests.swift */,
+				A4198EF175EBCA457473FB06 /* NightscoutCredentialsCheckTests.swift */,
+				DD08375C304CB7CF7EDE4776 /* TreatmentScaleTests.swift */,
+				3F49FF893F99B1F2AFAEA8D9 /* HealthKitReadingPolicyTests.swift */,
+				F2690B85CD2ACC0F83B580D6 /* NightscoutTreatmentEditSyncTests.swift */,
 				50E2401E5ED94424A2FEC5E8 /* xDrip Tests/TherapyMetricsTests.swift */,
 			);
 			path = "xDrip Tests";
@@ -5108,6 +5153,21 @@
 				C0FE96FF7F7C1B8A75D9E4CF /* LibreCoverageLibre3ReadingTests.swift in Sources */,
 				C0FE520F1FD29B49F53F33F3 /* LibreCoverageDataParserTests.swift in Sources */,
 				C0FE5B0DA97C91FE3D71F069 /* LibreCoverageAlgorithmTests.swift in Sources */,
+				C0FEC7F710031A867E44BD7D /* LibreLinkUpDownloadChainTests.swift in Sources */,
+				CB3AF971D3500BC54B4D3DAA /* RemoteTreatmentDeletionLookupPolicyTests.swift in Sources */,
+				BBF0AD54E4BE224F02B21A99 /* SpeakReadingAudioPolicyTests.swift in Sources */,
+				2E0ECE7DF8FD0699AB8AA0B7 /* HighAlertTrendPolicyTests.swift in Sources */,
+				4132C7BE8D4822AF3726FF9A /* SystemTimeZoneChangeObserverTests.swift in Sources */,
+				BD5506BFDEAFBD554CAB21F9 /* LoopShareSensorSessionTests.swift in Sources */,
+				D5719F510628BE04BEC32054 /* CalendarShareEventLocationTests.swift in Sources */,
+				ADA0F121131388D24B3D9DD1 /* DexcomSessionStopDetectionTests.swift in Sources */,
+				16A91EC2E36667A22250472A /* AddDeviceScreenLockPolicyTests.swift in Sources */,
+				9EF8670ABEF2E9D783871B79 /* BgReadingAlertBodyTests.swift in Sources */,
+				6F21412AE1CCC68A6C2C7437 /* GlucoseChartPlotValueTests.swift in Sources */,
+				B9560704926F3BBC69619E81 /* NightscoutCredentialsCheckTests.swift in Sources */,
+				9EDE1BC0B3FB5339589F2E28 /* TreatmentScaleTests.swift in Sources */,
+				DFDD04F77F6E0CB315D1C8A3 /* HealthKitReadingPolicyTests.swift in Sources */,
+				FA4F28A312AB9FC1E33C4999 /* NightscoutTreatmentEditSyncTests.swift in Sources */,
 				4F3200013008000100000001 /* BgReadingTrendTests.swift in Sources */,
 				5A0100043015000100000001 /* GlucoseRangeDistributionTests.swift in Sources */,
 				1F5D4DED85872BCE2790D120 /* Libre2DecryptionFuzzTests.swift in Sources */,

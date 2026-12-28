@@ -652,6 +652,10 @@ class Texts_SettingsView {
     static let preferLargeSnoozeScreen: String = {
         return NSLocalizedString("settingsviews_prefer_large_snooze_screen", tableName: filename, bundle: Bundle.main, value: "Large Snooze Screen", comment: "alarm setting that uses an oversized snooze picker when an alarm is raised")
     }()
+
+    static let suppressHighAlertsWhileFalling: String = {
+        return NSLocalizedString("settingsviews_suppress_high_alerts_while_falling", tableName: filename, bundle: Bundle.main, value: "Skip High Alerts While Falling", comment: "alarm setting that skips high and very high alerts while the glucose is falling; low alerts are never skipped")
+    }()
     
     // MARK: - Section Healthkit
     
@@ -799,6 +803,8 @@ class Texts_SettingsView {
     // MARK: - Section Speak
 
     static let labelSpeakIntroduction = NSLocalizedString("speak.introduction", tableName: filename, bundle: .main, value: "Speak Introduction", comment: "Include the opening words before the glucose value.")
+
+    static let labelSpeakDucksOtherAudio = NSLocalizedString("speak.ducksOtherAudio", tableName: filename, bundle: .main, value: "Lower Other Audio", comment: "Lower other audio, such as music, while the glucose value is spoken.")
     static let previewSpeakGlucose = NSLocalizedString("speak.preview", tableName: filename, bundle: .main, value: "Preview Speak Glucose", comment: "Play a one-shot preview using the selected speech settings.")
 
     static let speakScheduleActive = NSLocalizedString("speak.schedule.active", tableName: filename, bundle: .main, value: "Active", comment: "Speech is enabled and allowed at the current time; not a promise that audio is currently playing.")
@@ -924,6 +930,14 @@ class Texts_SettingsView {
 
     static let calendarShareAliasMessage: String = {
         return NSLocalizedString("calendarShareAliasMessage", tableName: filename, bundle: Bundle.main, value: "This name is sent to follower devices.", comment: "Calendar Share Settings - alias editor description")
+    }()
+
+    static let calendarEventLocation: String = {
+        return NSLocalizedString("calendarEventLocation", tableName: filename, bundle: Bundle.main, value: "Event Location", comment: "Calendar Share Settings - optional location text of the calendar event")
+    }()
+
+    static let calendarEventLocationMessage: String = {
+        return NSLocalizedString("calendarEventLocationMessage", tableName: filename, bundle: Bundle.main, value: "Optional text shown as the location of the calendar event, for example on Apple Watch faces. Leave empty for none.", comment: "Calendar Share Settings - event location editor description")
     }()
 
     static let calendarShareConnectionFooter: String = {

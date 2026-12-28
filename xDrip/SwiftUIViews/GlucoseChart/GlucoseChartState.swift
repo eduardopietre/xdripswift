@@ -250,6 +250,11 @@ enum GlucoseChartTreatmentStyle {
     static let smallDoseBolusSymbolSizing = GlucoseChartTreatmentSizeRange(minimumValue: 0.1, maximumValue: 2.0, minimumSize: 14, maximumSize: 26)
     static let smallDoseCarbsSymbolSizing = GlucoseChartTreatmentSizeRange(minimumValue: 1, maximumValue: 50, minimumSize: 14, maximumSize: 28)
 
+    /// Extra Small Doses sizes from 0.05U and 0.5g, so doses below 0.1U and 1g are told apart,
+    /// and uses the largest minimum markers for readability (#781).
+    static let extraSmallDoseBolusSymbolSizing = GlucoseChartTreatmentSizeRange(minimumValue: 0.05, maximumValue: 1.0, minimumSize: 18, maximumSize: 30)
+    static let extraSmallDoseCarbsSymbolSizing = GlucoseChartTreatmentSizeRange(minimumValue: 0.5, maximumValue: 20, minimumSize: 18, maximumSize: 30)
+
     static let treatmentSymbolSize3h = 18.0
     static let treatmentSymbolSize6h = 15.5
     static let treatmentSymbolSize12h = 13.5
@@ -301,6 +306,58 @@ enum GlucoseChartTreatmentStyle {
 
 /// Linear interpolation of symbol side length in points, rather than area or dose buckets.
 /// This is a small, allocation-free calculation shared by bolus and carbohydrate chart markers.
+/// The height at which a glucose value is plotted.
+///
+/// Readings are stored and passed to the chart in mg/dL. In mmol/L a reading is plotted at the
+/// value it is shown as, rounded to one decimal like every mmol/L label, so readings shown with
+/// the same value line up instead of sitting at the slightly different heights of their exact
+/// mg/dL values (#560).
+enum GlucoseChartPlotValue {
+    /// - parameters:
+    ///     - valueInMgDl: the glucose value in mg/dL
+    ///     - isMgDl: whether the user's unit is mg/dL
+    /// - returns: the value to plot, in mg/dL
+    static func plotted(_ valueInMgDl: Double, isMgDl: Bool) -> Double {
+        guard !isMgDl, valueInMgDl.isFinite,
+              let shownInMmol = Double(valueInMgDl.mgDlToMmolAndToString(mgDl: false)) else { return valueInMgDl }
+        return shownInMmol.mmolToMgdl()
+    }
+}
+
+/// The treatment marker scale chosen in the treatment settings.
+///
+/// Each scale maps bolus and carb amounts to marker sizes. Smaller scales start sizing at smaller
+/// amounts and use larger minimum markers, so small doses stay visible.
+enum GlucoseChartTreatmentScale: Int, CaseIterable {
+    case standard = 0
+    case smallDoses = 1
+    /// For young children, whose boluses are often below 0.5U and carbs only a few grams (#781).
+    case extraSmallDoses = 2
+
+    /// The scale stored in the user's settings. Extra Small Doses has its own setting so that the
+    /// existing Small Doses setting keeps its meaning for users who chose it before.
+    static func resolve(useSmallDoses: Bool, useExtraSmallDoses: Bool) -> GlucoseChartTreatmentScale {
+        if useExtraSmallDoses { return .extraSmallDoses }
+        return useSmallDoses ? .smallDoses : .standard
+    }
+
+    var bolusSymbolSizing: GlucoseChartTreatmentSizeRange {
+        switch self {
+        case .standard: return GlucoseChartTreatmentStyle.bolusSymbolSizing
+        case .smallDoses: return GlucoseChartTreatmentStyle.smallDoseBolusSymbolSizing
+        case .extraSmallDoses: return GlucoseChartTreatmentStyle.extraSmallDoseBolusSymbolSizing
+        }
+    }
+
+    var carbsSymbolSizing: GlucoseChartTreatmentSizeRange {
+        switch self {
+        case .standard: return GlucoseChartTreatmentStyle.carbsSymbolSizing
+        case .smallDoses: return GlucoseChartTreatmentStyle.smallDoseCarbsSymbolSizing
+        case .extraSmallDoses: return GlucoseChartTreatmentStyle.extraSmallDoseCarbsSymbolSizing
+        }
+    }
+}
+
 struct GlucoseChartTreatmentSizeRange {
     let minimumValue: Double
     let maximumValue: Double

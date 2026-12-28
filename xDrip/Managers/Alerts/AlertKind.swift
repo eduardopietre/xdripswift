@@ -358,7 +358,14 @@ public enum AlertKind: Int, CaseIterable {
                 // first check if calculatedValue > 0.0, never know that it's not been checked by caller
                 if lastBgReading.finalValue == 0.0 { return (false, nil, nil, nil) }
                 // now do the actual check if alert is applicable or not
-                if lastBgReading.finalValue.bgValueRounded(mgDl: isMgDl) > Double(currentAlertEntry.value).bgValueRounded(mgDl: isMgDl) {
+                if lastBgReading.finalValue.bgValueRounded(mgDl: isMgDl) > Double(currentAlertEntry.value).bgValueRounded(mgDl: isMgDl),
+                   !HighAlertTrendPolicy.suppresses(
+                    isEnabled: UserDefaults.standard.suppressHighAlertsWhileFalling,
+                    currentValue: lastBgReading.finalValue,
+                    currentTimeStamp: lastBgReading.timeStamp,
+                    previousValue: lastButOneBgReading?.finalValue,
+                    previousTimeStamp: lastButOneBgReading?.timeStamp
+                   ) {
                     return (true, createAlertBodyForBgReadingAlerts(bgReading: lastBgReading, alertKind: self), createAlertTitleForBgReadingAlerts(alertKind: self), nil)
                 } else { return (false, nil, nil, nil) }
             } else { return (false, nil, nil, nil) }
@@ -374,7 +381,7 @@ public enum AlertKind: Int, CaseIterable {
                     if lastBgReading.finalValue == 0.0 || lastButOneBgReading.finalValue == 0.0 { return (false, nil, nil, nil) }
                     // now do the actual check if alert is applicable or not. As this is fast drop, we'll only fire when *under* the trigger value
                     if (lastButOneBgReading.finalValue.bgValueRounded(mgDl: isMgDl) - lastBgReading.finalValue.bgValueRounded(mgDl: isMgDl) > Double(currentAlertEntry.value).bgValueRounded(mgDl: isMgDl)) && (lastBgReading.finalValue.bgValueRounded(mgDl: isMgDl) < Double(currentAlertEntry.triggerValue).bgValueRounded(mgDl: isMgDl)) {
-                            return (true, createAlertBodyForBgReadingAlerts(bgReading: lastBgReading, alertKind: self), createAlertTitleForBgReadingAlerts(alertKind: self), nil)
+                            return (true, createAlertBodyForBgReadingAlerts(bgReading: lastBgReading, alertKind: self, previousBgReading: lastButOneBgReading), createAlertTitleForBgReadingAlerts(alertKind: self), nil)
                     } else { return (false, nil, nil, nil) }
                 } else { return (false, nil, nil, nil) }
             } else { return (false, nil, nil, nil) }
@@ -390,7 +397,7 @@ public enum AlertKind: Int, CaseIterable {
                     if lastBgReading.finalValue == 0.0 || lastButOneBgReading.finalValue == 0.0 { return (false, nil, nil, nil) }
                     // now do the actual check if alert is applicable or not. As this is fast rise, we'll only fire when *over* the trigger value
                     if lastBgReading.finalValue.bgValueRounded(mgDl: isMgDl) - lastButOneBgReading.finalValue.bgValueRounded(mgDl: isMgDl) > Double(currentAlertEntry.value).bgValueRounded(mgDl: isMgDl) && (lastBgReading.finalValue.bgValueRounded(mgDl: isMgDl) > Double(currentAlertEntry.triggerValue).bgValueRounded(mgDl: isMgDl)) {
-                            return (true, createAlertBodyForBgReadingAlerts(bgReading: lastBgReading, alertKind: self), createAlertTitleForBgReadingAlerts(alertKind: self), nil)
+                            return (true, createAlertBodyForBgReadingAlerts(bgReading: lastBgReading, alertKind: self, previousBgReading: lastButOneBgReading), createAlertTitleForBgReadingAlerts(alertKind: self), nil)
                         } else { return (false, nil, nil, nil) }
                 } else { return (false, nil, nil, nil) }
             } else { return (false, nil, nil, nil) }
@@ -800,17 +807,63 @@ private func createAlertTitleForBgReadingAlerts(alertKind: AlertKind) -> String 
     }
 }
 
-// specifically for high, low, very high, very low because these need to show an alert body with the BG value etc
-private func createAlertBodyForBgReadingAlerts(bgReading: BgReading, alertKind: AlertKind) -> String {
-    var returnValue = ""
-    
-    // add unit
-    returnValue = returnValue + " " + bgReading.finalValue.mgDlToMmolAndToString(mgDl: UserDefaults.standard.bloodGlucoseUnitIsMgDl)
-    
-    // add slopeArrow
-    if !bgReading.hideSlope {
-        returnValue = returnValue + " " + bgReading.slopeArrow()
+// specifically for high, low, very high, very low, fast drop and fast rise because these need to show an alert body with the BG value etc
+///
+/// Fast drop and fast rise alerts pass the previous reading so the alert also says how big the
+/// change that triggered it is (#337).
+private func createAlertBodyForBgReadingAlerts(bgReading: BgReading, alertKind: AlertKind, previousBgReading: BgReading? = nil) -> String {
+    let isMgDl = UserDefaults.standard.bloodGlucoseUnitIsMgDl
+    return BgReadingAlertBody.text(
+        value: bgReading.finalValue.mgDlToMmolAndToString(mgDl: isMgDl),
+        slopeArrow: bgReading.hideSlope ? nil : bgReading.slopeArrow(),
+        delta: previousBgReading.map { bgReading.unitizedDeltaString(previousBgReading: $0, showUnit: true, highGranularity: true, mgDl: isMgDl) }
+    )
+}
+
+/// Decides whether a high or very high alert is skipped because the glucose is already falling.
+///
+/// Only high alerts can be skipped: a low alert always fires, also when the glucose is rising.
+/// With the option on, a high alert is skipped when the latest reading is lower than the previous
+/// one, at most 5 minutes (plus margin) earlier, as for fast drop alerts (#694).
+enum HighAlertTrendPolicy {
+    /// Longest time between the two readings for their difference to count as the trend.
+    static let maximumTimeBetweenReadings: TimeInterval = 5 * 60 + 10
+
+    /// - parameters:
+    ///     - isEnabled: the user's setting, off by default
+    ///     - currentValue: the latest reading in mg/dL
+    ///     - currentTimeStamp: when the latest reading was taken
+    ///     - previousValue: the reading before it in mg/dL, nil if none
+    ///     - previousTimeStamp: when that reading was taken, nil if none
+    static func suppresses(isEnabled: Bool, currentValue: Double, currentTimeStamp: Date, previousValue: Double?, previousTimeStamp: Date?) -> Bool {
+        guard isEnabled, let previousValue, let previousTimeStamp,
+              currentTimeStamp.timeIntervalSince(previousTimeStamp) <= maximumTimeBetweenReadings else { return false }
+        return currentValue < previousValue
     }
-    
-    return returnValue
+}
+
+/// The body of the alerts about a glucose value: low, high, very low, very high, fast drop and fast rise.
+enum BgReadingAlertBody {
+    /// - parameters:
+    ///     - value: the glucose value in the user's unit
+    ///     - slopeArrow: the trend arrow, nil when the slope is hidden
+    ///     - delta: the change since the previous reading in the user's unit, nil when not shown
+    static func text(value: String, slopeArrow: String?, delta: String?) -> String {
+        var returnValue = ""
+
+        // add value
+        returnValue = returnValue + " " + value
+
+        // add slopeArrow
+        if let slopeArrow {
+            returnValue = returnValue + " " + slopeArrow
+        }
+
+        // add delta, unless it is unknown ("???" when there is no usable previous reading)
+        if let delta, !delta.isEmpty, delta != "???" {
+            returnValue = returnValue + " " + delta
+        }
+
+        return returnValue
+    }
 }

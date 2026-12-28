@@ -57,6 +57,7 @@ xDrip Tests/LibreCoverageRealDataTests.swift                # app types not yet 
 xDrip Tests/LibreCoverageSensorTypeTests.swift              # app types not yet ported to a Linux suite
 xDrip Tests/LibreCoverageTestSupport.swift                  # test support only (no test methods)
 xDrip Tests/LibreCoverageTransmitterTests.swift             # CoreBluetooth
+xDrip Tests/LibreLinkUpDownloadChainTests.swift             # CoreData
 xDrip Tests/MissedReadingSnoozeTests.swift                  # CoreData, UserNotifications
 xDrip Tests/NightscoutCoverageAccessorTests.swift           # CoreData
 xDrip Tests/NightscoutCoverageDeviceStatusModelTests.swift  # SwiftUI
@@ -67,7 +68,9 @@ xDrip Tests/NightscoutCoverageModelTests.swift              # CoreData
 xDrip Tests/NightscoutCoverageSyncFlowTests.swift           # CoreData
 xDrip Tests/NightscoutCoverageSyncManagerTests.swift        # CoreData
 xDrip Tests/NightscoutCoverageUploadTests.swift             # CoreData
+xDrip Tests/NightscoutTreatmentEditSyncTests.swift          # CoreData
 xDrip Tests/RepeatingAlarmTests.swift                       # CoreData, UIKit, AVFoundation
 xDrip Tests/SensorExpiryReminderManagerTests.swift          # CoreData, UserNotifications
 xDrip Tests/SensorHealthIssueManagerTests.swift             # UserNotifications
+xDrip Tests/SpeakReadingAudioPolicyTests.swift              # AVFoundation
 xDrip Tests/TroubleshootingLogTests.swift                   # OSLog / trace()

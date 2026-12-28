@@ -213,6 +213,10 @@ extension UserDefaults {
         case smallCarbTreatmentThreshold = "smallCarbTreatmentThreshold"
         /// use larger minimum chart markers and narrower dose ranges
         case useSmallDoseTreatmentScale = "useSmallDoseTreatmentScale"
+        /// skip high and very high alerts while the glucose is falling, off by default
+        case suppressHighAlertsWhileFalling = "suppressHighAlertsWhileFalling"
+        /// use the largest minimum chart markers, sized from 0.05U and 0.5g; takes precedence over Small Doses
+        case useExtraSmallDoseTreatmentScale = "useExtraSmallDoseTreatmentScale"
         /// should the micro-boluses be listed in the treatment list/table?
         case showSmallBolusTreatmentsInList = "showSmallBolusTreatmentsInList"
         /// should the normal boluses be listed in the treatment list/table?
@@ -412,6 +416,8 @@ extension UserDefaults {
         case speakDelta = "speakDelta"
         /// speak the opening phrase
         case speakIntroduction = "speakIntroduction"
+        /// lower other audio, such as music, while a reading is spoken; off by default
+        case speakDucksOtherAudio = "speakDucksOtherAudio"
         /// speak trend
         case speakTrend = "speakTrend"
         /// speak interval
@@ -467,6 +473,8 @@ extension UserDefaults {
 
         /// alias sent to Calendar Follow devices
         case calendarShareAlias = "calendarShareAlias"
+        /// optional text shown as the location of the Calendar Share event
+        case calendarEventLocation = "calendarEventLocation"
 
         /// last Calendar Share write status
         case calendarShareStatus = "calendarShareStatus"
@@ -1794,10 +1802,32 @@ extension UserDefaults {
         }
     }
 
+    /// should high and very high alerts be skipped while the glucose is falling? Off by default.
+    @objc dynamic var suppressHighAlertsWhileFalling: Bool {
+        get { bool(forKey: Key.suppressHighAlertsWhileFalling.rawValue) }
+        set { set(newValue, forKey: Key.suppressHighAlertsWhileFalling.rawValue) }
+    }
+
     /// Standard is the default. Small Doses changes chart marker sizing without changing labels or treatments.
     @objc dynamic var useSmallDoseTreatmentScale: Bool {
         get { bool(forKey: Key.useSmallDoseTreatmentScale.rawValue) }
         set { set(newValue, forKey: Key.useSmallDoseTreatmentScale.rawValue) }
+    }
+
+    /// Extra Small Doses changes chart marker sizing for very small boluses and carbs. Kept apart
+    /// from `useSmallDoseTreatmentScale` so that setting keeps its meaning.
+    @objc dynamic var useExtraSmallDoseTreatmentScale: Bool {
+        get { bool(forKey: Key.useExtraSmallDoseTreatmentScale.rawValue) }
+        set { set(newValue, forKey: Key.useExtraSmallDoseTreatmentScale.rawValue) }
+    }
+
+    /// The treatment marker scale chosen in the treatment settings.
+    var treatmentScale: GlucoseChartTreatmentScale {
+        get { GlucoseChartTreatmentScale.resolve(useSmallDoses: useSmallDoseTreatmentScale, useExtraSmallDoses: useExtraSmallDoseTreatmentScale) }
+        set {
+            useSmallDoseTreatmentScale = newValue == .smallDoses
+            useExtraSmallDoseTreatmentScale = newValue == .extraSmallDoses
+        }
     }
 
     /// max canula age (CAGE) as Int - if nil, return default value
@@ -2482,6 +2512,12 @@ extension UserDefaults {
     }
 
     /// Include the opening phrase unless the user explicitly disables it.
+    /// should other audio, such as music, be lowered while a reading is spoken? Off by default.
+    @objc dynamic var speakDucksOtherAudio: Bool {
+        get { bool(forKey: Key.speakDucksOtherAudio.rawValue) }
+        set { set(newValue, forKey: Key.speakDucksOtherAudio.rawValue) }
+    }
+
     @objc dynamic var speakIntroduction: Bool {
         get { object(forKey: Key.speakIntroduction.rawValue) as? Bool ?? true }
         set { set(newValue, forKey: Key.speakIntroduction.rawValue) }
@@ -2681,6 +2717,12 @@ extension UserDefaults {
     }
 
     // MARK: - Calendar Share
+
+    /// optional text shown as the location of the Calendar Share event, nil for none
+    @objc dynamic var calendarEventLocation: String? {
+        get { string(forKey: Key.calendarEventLocation.rawValue) }
+        set { set(newValue, forKey: Key.calendarEventLocation.rawValue) }
+    }
 
     /// alias sent to Calendar Follow devices
     @objc dynamic var calendarShareAlias: String {
