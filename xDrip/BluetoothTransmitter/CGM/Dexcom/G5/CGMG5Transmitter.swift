@@ -207,6 +207,9 @@ class CGMG5Transmitter:BluetoothTransmitter, CGMTransmitter {
     /// when the user last started a sensor session that the transmitter has not reported yet.
     /// Cleared as soon as the transmitter reports any state other than a stopped session.
     private var sessionStartRequestedAt: Date?
+
+    /// the clock for `sessionStartRequestedAt`, replaced in tests
+    var now: () -> Date = { Date() }
     
     private var timeStampLastConnection = Date(timeIntervalSince1970: 0)
 
@@ -1127,7 +1130,7 @@ class CGMG5Transmitter:BluetoothTransmitter, CGMTransmitter {
         
         // assign sensorStartToSendToTransmitter
         sensorStartToSendToTransmitter = (startDate, dexcomCalibrationParameters)
-        sessionStartRequestedAt = Date()
+        sessionStartRequestedAt = now()
     }
 
     func stopSensor(stopDate: Date) {
@@ -1610,7 +1613,7 @@ class CGMG5Transmitter:BluetoothTransmitter, CGMTransmitter {
             glucoseTxSent = true
         case .SensorWarmup, .SessionStopped:
             lastGlucoseInSensorDataRxReading = nil
-            if DexcomSessionStopDetectionPolicy.reportsSensorStop(algorithmStatus: algorithmStatus, sessionStartRequestedAt: sessionStartRequestedAt, now: statusReceivedAt) {
+            if DexcomSessionStopDetectionPolicy.reportsSensorStop(algorithmStatus: algorithmStatus, sessionStartRequestedAt: sessionStartRequestedAt, now: now()) {
                 reportedConfirmedSensorStartDate = nil
                 DispatchQueue.main.async { [weak self] in
                     self?.cgmTransmitterDelegate?.sensorStopDetected()
