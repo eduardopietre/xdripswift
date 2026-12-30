@@ -204,6 +204,15 @@ final class MissedReadingSnoozeTests: XCTestCase {
 /// Records notification changes without requiring simulator notification permission.
 final class TestAlertNotificationCenter: AlertNotificationScheduling {
     private var requests = [String: UNNotificationRequest]()
+    private var categories = Set<UNNotificationCategory>()
+
+    func getNotificationCategories(completionHandler: @escaping @Sendable (Set<UNNotificationCategory>) -> Void) {
+        completionHandler(categories)
+    }
+
+    func setNotificationCategories(_ categories: Set<UNNotificationCategory>) {
+        self.categories = categories
+    }
 
     func add(_ request: UNNotificationRequest, withCompletionHandler completionHandler: (@Sendable (Error?) -> Void)?) {
         requests[request.identifier] = request
