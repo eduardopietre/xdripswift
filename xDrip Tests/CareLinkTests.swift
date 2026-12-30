@@ -1249,9 +1249,12 @@ final class CareLinkTests: XCTestCase {
         let end = Date(timeIntervalSince1970: Date().timeIntervalSince1970.rounded(.down))
         let core = try CoreDataManager(testModelName: ConstantsCoreData.modelName, persistentStoreURL: beforeURL)
         var incoming = [CareLinkTherapyRecord]()
-        for day in 0..<7 {
+        // The repair needs a clock shift confirmed by three events on the same UTC day. Day -1 is not
+        // checked below: it only gives the first events of day 0 enough company on their UTC day when
+        // they fall shortly before UTC midnight, so the test works at any time of day.
+        for day in -1..<7 {
             let start = end.addingTimeInterval(Double(day - 7) * 86400)
-            for sample in 0..<288 {
+            for sample in 0..<288 where day >= 0 {
                 let reading = BgReading(timeStamp: start.addingTimeInterval(Double(sample) * 300), sensor: nil,
                     calibration: nil, rawData: 110 + Double(sample % 30), deviceName: "Synthetic CareLink repair test",
                     nsManagedObjectContext: core.mainManagedObjectContext)
